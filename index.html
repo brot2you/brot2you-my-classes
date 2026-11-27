@@ -658,7 +658,7 @@ function drawTop(){
   DB.classes.forEach(function(c){h+='<button class="lv'+(cur===c.id?" on":"")+'" style="--c:'+esc(c.color)+'" data-go="'+classHash(c.id)+'">'+ic(c,"","","in")+" "+esc(c.name)+'</button>'});
   h+='</nav><div class="spacer"></div>';
   h+='<form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher" value="'+esc(R.v==="search"?R.q:"")+'"><button class="tbtn" style="box-shadow:none;width:2rem;height:2rem;font-size:1rem" title="Rechercher">'+ui("search","🔍")+'</button></form>';
-  if(ADMIN){h+='<button class="tbtn edit'+(EDIT?" on":"")+'" id="bEdit" title="Mode prof (édition)">'+ui("edit","✏️")+'</button>';if(EDIT)h+='<button class="tbtn" id="bSet" title="Réglages du site">'+ui("settings","⚙️")+'</button>'}
+  if(ADMIN){h+='<button class="tbtn edit'+(EDIT?" on":"")+'" id="bEdit" title="Mode prof (édition)">'+ui("edit","✏️")+'</button>';if(EDIT)h+='<button class="tbtn" id="bSet" title="Réglages du site">'+ui("settings","⚙️")+'</button>'+(DB.site.adminHash?'<button class="tbtn" id="bLock" title="Verrouiller le mode prof">🔒</button>':"")}
   $("#fab").innerHTML=ui("add","＋")+" Ajouter";
   h+='<button class="tbtn" id="bFs" title="Plein écran">⛶</button>';
   $("#top").innerHTML=h;
@@ -1209,9 +1209,10 @@ function openSettings(){
   h+='<div class="box"><h4>🎨 Apparence</h4><div class="row"><div class="fld"><label for="sIco">Icônes automatiques (quand aucune n\'est choisie)</label><select class="inp" id="sIco"><option value="stickers"'+(STICK()?" selected":"")+'>Stickers BROT2YOU</option><option value="emoji"'+(STICK()?"":" selected")+'>Emojis</option></select></div><div class="fld"><label for="sHero">En-tête de l\'accueil</label><select class="inp" id="sHero"><option value="banner"'+(DB.site.hero!=="logo"?" selected":"")+'>Bannière illustrée</option><option value="logo"'+(DB.site.hero==="logo"?" selected":"")+'>Logo seul</option></select></div></div><div class="row" style="margin-top:.6rem"><div class="fld"><label for="sBan">Image de bannière (facultatif)</label><input class="inp" id="sBan" value="'+esc(DB.site.banner||"")+'" placeholder="icons/banner.webp (par défaut)"></div><div class="fld"><span class="lbl">Mascotte</span><div class="chips"><label class="chk'+(DB.site.mascot!==false?" on":"")+'"><input type="checkbox" id="sMas"'+(DB.site.mascot!==false?" checked":"")+'> Mr Brot dans l\'accueil et les pages vides</label><label class="chk'+(DB.site.bannerLogo!==false?" on":"")+'"><input type="checkbox" id="sBL"'+(DB.site.bannerLogo!==false?" checked":"")+'> Logo brillant sur la bannière</label></div></div></div><div class="fld" style="margin-top:.6rem"><label for="sLogo">Image du logo (facultatif)</label><input class="inp" id="sLogo" value="'+esc(DB.site.logo||"")+'" placeholder="icons/logo.webp (par défaut)"></div><p class="help" style="margin-top:.5rem">Chaque élément, classe et catégorie peut aussi avoir sa propre icône : clique sur l\'icône dans son éditeur.</p></div>';
   h+='<div class="box"><h4>🏫 Classes</h4><div class="mgr" id="mCls">'+DB.classes.map(clsRow).join("")+'</div><button class="pill white" style="margin-top:.6rem" data-act="addCls">＋ Ajouter une classe</button><p class="help" style="margin-top:.5rem">Icône · Nom · Niveau · Couleur. Supprimer une classe ne supprime pas ses documents (ils restent dans les autres classes ou passent à « Toutes »).</p></div>';
   h+='<div class="box"><h4>🗂️ Catégories (onglets)</h4><div class="mgr" id="mTab">'+DB.tabs.map(tabRow).join("")+'</div><button class="pill white" style="margin-top:.6rem" data-act="addTab">＋ Ajouter une catégorie</button></div>';
+  h+='<div class="box"><h4>🔐 Mot de passe prof</h4><p class="help">Demandé pour ouvrir le mode prof, sur tous les appareils, une fois par onglet. Il chiffre aussi ton jeton GitHub dans ce navigateur : sans le mot de passe, personne ne peut publier, même sur un ordinateur partagé. '+(DB.site.adminHash?'<b style="color:#2b8a3e">✅ Mot de passe actif.</b>':'<b style="color:#c92a2a">Aucun mot de passe pour l\'instant.</b>')+'</p><div class="row" style="margin-top:.5rem"><div class="fld"><label for="spw1">'+(DB.site.adminHash?"Nouveau mot de passe":"Mot de passe")+'</label><input class="inp" id="spw1" type="password" autocomplete="new-password" placeholder="8 caractères minimum"></div><div class="fld"><label for="spw2">Confirmer</label><input class="inp" id="spw2" type="password" autocomplete="new-password"></div></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center"><button class="pill white" data-act="spwSave">🔐 '+(DB.site.adminHash?"Changer":"Définir")+' le mot de passe</button>'+(DB.site.adminHash?'<button class="pill red" data-act="spwDel">Supprimer le mot de passe</button>':"")+'<span id="spwSt" class="status"></span></div><p class="help" style="margin-top:.4rem">Choisis un mot de passe long et unique (ex. une phrase). Oublié ? Supprime la ligne <code>adminHash</code> de <code>content.json</code> sur GitHub, puis ressaisis ton jeton.</p></div>';
   h+='<div class="box"><h4>🐙 Publication GitHub</h4><p class="help">Pour publier et déposer des fichiers directement depuis le site. Le jeton reste <b>uniquement dans ce navigateur</b> (jamais dans le dépôt). Crée-le sur GitHub → Settings → Developer settings → <b>Fine-grained tokens</b>, accès au <b>dépôt du site</b> et au <b>dépôt privé des archives</b>, permission <code>Contents : Read and write</code>.</p>';
   h+='<div class="row3" style="margin-top:.6rem;grid-template-columns:1fr 1fr 6rem"><div class="fld"><label for="gO">Compte</label><input class="inp" id="gO" value="'+esc(g.owner)+'" placeholder="brot2you"></div><div class="fld"><label for="gR">Dépôt</label><input class="inp" id="gR" value="'+esc(g.repo)+'" placeholder="classes"></div><div class="fld"><label for="gB">Branche</label><input class="inp" id="gB" value="'+esc(g.branch||"main")+'"></div></div>';
-  h+='<div class="fld" style="margin-top:.6rem"><label for="gA">🔒 Dépôt PRIVÉ des archives</label><input class="inp" id="gA" value="'+esc(g.archRepo)+'" placeholder="classes-archives"><span class="help">Crée sur GitHub un 2e dépôt, <b>Private</b> (ex. <code>classes-archives</code>), et donne au jeton l\'accès aux <b>deux</b> dépôts. Les éléments archivés et leurs fichiers y sont déplacés à la publication : ils disparaissent du site et du dépôt public.</span></div><div class="fld" style="margin-top:.6rem"><label for="gT">Jeton (token)</label><input class="inp" id="gT" type="password" autocomplete="off" value="'+esc(g.token)+'" placeholder="github_pat_…"></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center"><button class="pill white" data-act="ghTest">🔌 Tester la connexion</button><button class="pill red" data-act="ghForget">Oublier le jeton</button><span id="ghs" class="status"></span></div></div>';
+  h+='<div class="fld" style="margin-top:.6rem"><label for="gA">🔒 Dépôt PRIVÉ des archives</label><input class="inp" id="gA" value="'+esc(g.archRepo)+'" placeholder="classes-archives"><span class="help">Crée sur GitHub un 2e dépôt, <b>Private</b> (ex. <code>classes-archives</code>), et donne au jeton l\'accès aux <b>deux</b> dépôts. Les éléments archivés et leurs fichiers y sont déplacés à la publication : ils disparaissent du site et du dépôt public.</span></div><div class="fld" style="margin-top:.6rem"><label for="gT">Jeton (token)</label><input class="inp" id="gT" type="password" autocomplete="off" value="'+esc(g.token)+'"'+(g.enc&&!g.token?' placeholder="🔐 jeton chiffré — déverrouille le mode prof"':"")+' placeholder="github_pat_…"></div><div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center"><button class="pill white" data-act="ghTest">🔌 Tester la connexion</button><button class="pill red" data-act="ghForget">Oublier le jeton</button><span id="ghs" class="status"></span></div></div>';
   h+='<div class="box"><h4>💾 Sauvegarde</h4><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="pill white" data-act="export">⬇️ Exporter content.json</button><button class="pill white" data-act="exportArc">🔒 Exporter archive.json</button><button class="pill white" data-act="import">⬆️ Importer (content.json ou archive.json)</button><button class="pill red" data-act="discard">↩︎ Revenir à la version en ligne</button></div><p class="help" style="margin-top:.5rem">Sans GitHub connecté : exporte <code>content.json</code> et remplace-le dans le dépôt (glisser-déposer sur github.com).</p></div>';
   modal("⚙️ Réglages du site",h,'<button class="pill white" data-act="close">Fermer</button><button class="pill orange" data-act="ssave">✅ Enregistrer les réglages</button>');
 }
@@ -1232,8 +1233,58 @@ function saveSettings(silent){
 /* ---------- GitHub ---------- */
 function gh(){var g={};try{g=JSON.parse(lsGet(LS_GH)||"{}")}catch(e){}
   if(!g.owner&&/\.github\.io$/.test(location.hostname)){g.owner=location.hostname.split(".")[0];g.repo=g.repo||location.pathname.split("/").filter(Boolean)[0]||(g.owner+".github.io")}
-  return {owner:g.owner||"",repo:g.repo||"",archRepo:g.archRepo||"",branch:g.branch||"main",token:g.token||""}}
-function saveGh(){if(!$("#gO"))return;var before=gh();lsSet(LS_GH,JSON.stringify({owner:$("#gO").value.trim(),repo:$("#gR").value.trim(),archRepo:$("#gA").value.trim(),branch:$("#gB").value.trim()||"main",token:$("#gT").value.trim()}));var g=gh();if(g.archRepo!==before.archRepo||g.token!==before.token||g.owner!==before.owner)loadArc()}
+  return {owner:g.owner||"",repo:g.repo||"",archRepo:g.archRepo||"",branch:g.branch||"main",token:g.token||sessTok()||"",enc:g.enc||null}}
+function saveGh(){if(!$("#gO"))return;var before=gh(),tok=$("#gT").value.trim(),o={owner:$("#gO").value.trim(),repo:$("#gR").value.trim(),archRepo:$("#gA").value.trim(),branch:$("#gB").value.trim()||"main",token:tok};
+  if(DB.site.adminHash&&PW&&tok){o.token="";setSessTok(tok);lsSet(LS_GH,JSON.stringify(o));encToken(tok,PW).then(function(enc){o.enc=enc;lsSet(LS_GH,JSON.stringify(o))})}
+  else{var old={};try{old=JSON.parse(lsGet(LS_GH)||"{}")}catch(e){}if(!tok&&old.enc&&!DB.site.adminHash)delete old.enc;if(old.enc&&!tok)o.enc=old.enc;lsSet(LS_GH,JSON.stringify(o))}
+  var g=gh();if(g.archRepo!==before.archRepo||g.token!==before.token||g.owner!==before.owner)loadArc()}
+/* ---------- mot de passe prof ---------- */
+var PW=null;
+function sessTok(){try{return sessionStorage.getItem("b2y_room_tok")||""}catch(e){return ""}}
+function setSessTok(t){try{if(t)sessionStorage.setItem("b2y_room_tok",t);else sessionStorage.removeItem("b2y_room_tok")}catch(e){}}
+function unlocked(){if(!DB||!DB.site.adminHash)return true;try{return sessionStorage.getItem("b2y_room_unlock")===DB.site.adminHash.h}catch(e){return !!PW}}
+function b2h(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return ("0"+x.toString(16)).slice(-2)}).join("")}
+function h2b(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+function pbk(pw,saltHex,it,usage){var enc=new TextEncoder();return crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveBits","deriveKey"]).then(function(k){
+  if(usage==="bits")return crypto.subtle.deriveBits({name:"PBKDF2",salt:h2b(saltHex),iterations:it,hash:"SHA-256"},k,256);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt:h2b(saltHex),iterations:it,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])})}
+function makeHash(pw){var salt=b2h(crypto.getRandomValues(new Uint8Array(16))),it=210000;return pbk(pw,salt,it,"bits").then(function(b){return {s:salt,i:it,h:b2h(b)}})}
+function checkPw(pw){var a=DB.site.adminHash;return pbk(pw,a.s,a.i||210000,"bits").then(function(b){return b2h(b)===a.h})}
+function encToken(tok,pw){var salt=b2h(crypto.getRandomValues(new Uint8Array(16))),iv=crypto.getRandomValues(new Uint8Array(12));return pbk(pw,salt,150000,"key").then(function(k){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},k,new TextEncoder().encode(tok))}).then(function(ct){return {s:salt,iv:b2h(iv),ct:b2h(ct)}})}
+function decToken(enc,pw){return pbk(pw,enc.s,150000,"key").then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:h2b(enc.iv)},k,h2b(enc.ct))}).then(function(b){return new TextDecoder().decode(b)})}
+function enterEdit(){
+  ADMIN=true;lsSet(LS_ADMIN,"1");
+  if(unlocked()){EDIT=true;document.body.classList.add("editing");render();toast("✏️ Mode prof activé");return}
+  if(!window.crypto||!crypto.subtle){toast("⚠️ Ce navigateur ne permet pas de vérifier le mot de passe (ouvre le site en https)");return}
+  closePicker();var w=document.createElement("div");w.id="picker";
+  w.innerHTML='<div class="ov pkov"><div class="modal" role="dialog" aria-modal="true" style="width:min(26rem,100%)"><header><h3>🔐 Mode prof</h3><div class="spacer"></div><button class="tbtn" data-act="pclose" title="Fermer">✕</button></header><form class="body" id="pwForm"><div class="fld"><label for="pwIn">Mot de passe</label><input class="inp" id="pwIn" type="password" autocomplete="current-password" style="font-size:1.2rem"></div><div id="pwSt" class="status"></div><button class="pill orange" style="justify-content:center">🔓 Déverrouiller</button></form></div></div>';
+  document.body.appendChild(w);setTimeout(function(){$("#pwIn").focus()},30);
+  $("#pwForm").onsubmit=function(ev){ev.preventDefault();var pw=$("#pwIn").value;if(!pw)return;$("#pwSt").className="status";$("#pwSt").textContent="⏳ Vérification…";
+    checkPw(pw).then(function(ok){
+      if(!ok){$("#pwSt").className="status ko";$("#pwSt").textContent="❌ Mot de passe incorrect";$("#pwIn").select();return}
+      PW=pw;try{sessionStorage.setItem("b2y_room_unlock",DB.site.adminHash.h)}catch(e){}
+      var g={};try{g=JSON.parse(lsGet(LS_GH)||"{}")}catch(e){}
+      var next=g.enc?decToken(g.enc,pw).then(setSessTok).catch(function(){toast("⚠️ Jeton GitHub chiffré illisible : ressaisis-le dans ⚙️",5000)}):(g.token?encToken(g.token,pw).then(function(enc){setSessTok(g.token);g.enc=enc;g.token="";lsSet(LS_GH,JSON.stringify(g))}):Promise.resolve());
+      next.then(function(){closePicker();EDIT=true;document.body.classList.add("editing");loadArc();render();toast("🔓 Mode prof activé")});
+    });
+  };
+}
+function lockEdit(){PW=null;setSessTok("");try{sessionStorage.removeItem("b2y_room_unlock")}catch(e){}EDIT=false;ARCH=false;document.body.classList.remove("editing");render();toast("🔒 Mode prof verrouillé")}
+function savePassword(){
+  var a=$("#spw1").value,b=$("#spw2").value,st=$("#spwSt");
+  if(a.length<8){st.className="status ko";st.textContent="❌ 8 caractères minimum (une phrase, c'est encore mieux)";return}
+  if(a!==b){st.className="status ko";st.textContent="❌ Les deux mots de passe sont différents";return}
+  st.className="status";st.textContent="⏳ Chiffrement…";
+  var g={};try{g=JSON.parse(lsGet(LS_GH)||"{}")}catch(e){}var tok=g.token||sessTok()||($("#gT")&&$("#gT").value.trim())||"";
+  makeHash(a).then(function(hh){DB.site.adminHash=hh;PW=a;try{sessionStorage.setItem("b2y_room_unlock",hh.h)}catch(e){}
+    return tok?encToken(tok,a).then(function(enc){g.enc=enc;g.token="";setSessTok(tok);lsSet(LS_GH,JSON.stringify(g))}):null})
+  .then(function(){saveDraft();st.className="status ok";st.textContent="✅ Mot de passe enregistré"+(tok?" et jeton GitHub chiffré":"")+". 🚀 Publie pour l'activer sur le site.";$("#spw1").value=$("#spw2").value="";if($("#gT"))$("#gT").value=sessTok()})
+  .catch(function(){st.className="status ko";st.textContent="❌ Impossible (le site doit être ouvert en https)"});
+}
+function removePassword(){
+  if(!DB.site.adminHash)return;if(!confirm("Supprimer le mot de passe prof ? Le jeton GitHub sera à nouveau stocké en clair dans ce navigateur."))return;
+  var g={};try{g=JSON.parse(lsGet(LS_GH)||"{}")}catch(e){}var tok=sessTok();delete g.enc;g.token=tok||g.token||"";lsSet(LS_GH,JSON.stringify(g));delete DB.site.adminHash;saveDraft();toast("🔓 Mot de passe supprimé (pense à 🚀 Publier)");openSettings();
+}
 function api(path,opt,priv){
   var g=gh(),repo=priv?g.archRepo:g.repo;
   if(!g.token||!g.owner||!repo)return Promise.reject(new Error(priv?"Dépôt privé des archives non configuré (⚙️ Réglages)":"GitHub non configuré : ⚙️ Réglages → Publication GitHub"));
@@ -1367,7 +1418,9 @@ document.addEventListener("click",function(ev){
     else if(act==="up"){var r2=a.closest(".mrow");if(r2.previousElementSibling)r2.parentNode.insertBefore(r2,r2.previousElementSibling)}
     else if(act==="ssave")saveSettings();
     else if(act==="ghTest")ghTest();
-    else if(act==="ghForget"){lsDel(LS_GH);$("#gT").value="";$("#ghs").textContent="Jeton effacé de ce navigateur"}
+    else if(act==="spwSave")savePassword();
+    else if(act==="spwDel")removePassword();
+    else if(act==="ghForget"){lsDel(LS_GH);setSessTok("");$("#gT").value="";$("#ghs").textContent="Jeton effacé de ce navigateur"}
     else if(act==="copy"){var u=location.href;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast("🔗 Lien copié : partage-le aux élèves !")}).catch(function(){prompt("Copie ce lien :",u)})}
     else if(act==="print")window.print();
     else if(act==="fs"){var f=$("#emb .frame")||$("#emb");if(f&&f.requestFullscreen)f.requestFullscreen()}
@@ -1378,17 +1431,18 @@ document.addEventListener("click",function(ev){
 document.addEventListener("keydown",function(ev){
   if(ev.key==="Enter"&&ev.target.matches("[data-go][tabindex]")){go(ev.target.dataset.go)}
   if(ev.key==="Escape"){if($("#picker"))closePicker();else if($("#ov"))closeModal()}
-  if(ev.ctrlKey&&ev.altKey&&(ev.key==="e"||ev.key==="E")){ADMIN=true;lsSet(LS_ADMIN,"1");render();toast("✏️ Mode prof disponible")}
+  if(ev.ctrlKey&&ev.altKey&&(ev.key==="e"||ev.key==="E")){enterEdit()}
 });
 document.addEventListener("submit",function(ev){if(ev.target.id==="sf"){ev.preventDefault();var q=$("#q").value.trim();if(q)go("#/s/"+encodeURIComponent(q))}});
 document.addEventListener("click",function(ev){
-  if(ev.target.id==="bEdit"||ev.target.closest("#bEdit")){EDIT=!EDIT;if(!EDIT)ARCH=false;document.body.classList.toggle("editing",EDIT);render();toast(EDIT?"✏️ Mode prof activé":"👀 Vue élève")}
+  if(ev.target.id==="bEdit"||ev.target.closest("#bEdit")){if(!EDIT){enterEdit();return}EDIT=false;ARCH=false;document.body.classList.remove("editing");render();toast("👀 Vue élève")}
+  if(ev.target.closest("#bLock"))lockEdit();
   if(ev.target.closest("#bSet"))openSettings();
   if(ev.target.closest("#bFs")){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
 });
 $("#fab").addEventListener("click",function(){openEditor(null)});
 /* accès prof discret : 5 clics rapides sur le pied de page (utile sur téléphone) */
-var FC=0,FT=0;document.addEventListener("click",function(ev){if(!ev.target.closest("#foot"))return;var t=Date.now();FC=t-FT<600?FC+1:1;FT=t;if(FC>=5){FC=0;ADMIN=true;lsSet(LS_ADMIN,"1");EDIT=true;document.body.classList.add("editing");render();toast("✏️ Mode prof activé")}});
+var FC=0,FT=0;document.addEventListener("click",function(ev){if(!ev.target.closest("#foot"))return;var t=Date.now();FC=t-FT<600?FC+1:1;FT=t;if(FC>=5){FC=0;enterEdit()}});
 window.addEventListener("hashchange",function(){if(location.hash==="#admin"){ADMIN=true;lsSet(LS_ADMIN,"1");history.replaceState(null,"",location.pathname+location.search+"#/");loadArc();toast("✏️ Mode prof disponible : clique sur ✏️ en haut à droite")}render();window.scrollTo(0,0)});
 window.addEventListener("beforeunload",function(ev){if(ADMIN&&dirty()&&gh().token){ev.preventDefault();ev.returnValue=""}});
 
