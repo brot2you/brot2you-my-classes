@@ -1,0 +1,241 @@
+{
+  "site": {
+    "title": "BROT2YOU",
+    "tag": "WELCOME TO",
+    "subtitle": "Collège · Mr Brot",
+    "welcome": "Bienvenue ! Choisis ta classe pour retrouver tes cours, documents et ressources. 👋",
+    "contact": "",
+    "badge": "ENGLISH CLASSES",
+    "icons": "stickers",
+    "hero": "banner",
+    "mascot": true
+  },
+  "classes": [
+    {
+      "id": "6a",
+      "name": "6e A",
+      "level": "6e",
+      "emoji": "",
+      "color": "#ff6b6b",
+      "icon": "uk/bus"
+    },
+    {
+      "id": "5b",
+      "name": "5e B",
+      "level": "5e",
+      "emoji": "",
+      "color": "#22b8cf",
+      "icon": "uk/big-ben"
+    },
+    {
+      "id": "4c",
+      "name": "4e C",
+      "level": "4e",
+      "emoji": "",
+      "color": "#845ef7",
+      "icon": "uk/tower-bridge"
+    },
+    {
+      "id": "3a",
+      "name": "3e A",
+      "level": "3e",
+      "emoji": "",
+      "color": "#20c997",
+      "icon": "uk/liberty"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "cours",
+      "name": "Cours",
+      "emoji": "",
+      "icon": "rub/cours"
+    },
+    {
+      "id": "exos",
+      "name": "Exercices",
+      "emoji": "",
+      "icon": "rub/exercices"
+    },
+    {
+      "id": "ressources",
+      "name": "Ressources",
+      "emoji": "",
+      "icon": "rub/ressources"
+    },
+    {
+      "id": "evals",
+      "name": "Évaluations",
+      "emoji": "",
+      "icon": "rub/evaluations"
+    },
+    {
+      "id": "vie",
+      "name": "Vie de classe",
+      "emoji": "",
+      "icon": "rub/vie-de-classe"
+    }
+  ],
+  "items": [
+    {
+      "id": "l-sacados",
+      "type": "link",
+      "title": "Sac'Ados — le kit du collégien",
+      "icon": "apps/sac-ados",
+      "desc": "Toutes les applis BROT2YOU rangées par niveau et par matière : ton sac à dos numérique !",
+      "url": "https://brot2you.github.io/Sac-Ados/",
+      "classes": [
+        "all"
+      ],
+      "tab": "ressources",
+      "parent": null,
+      "date": "2026-11-27",
+      "pinned": true,
+      "body": "Astuce : sur ton téléphone, ouvre Sac'Ados puis **Ajouter à l'écran d'accueil** pour l'avoir comme une vraie appli. 📱"
+    },
+    {
+      "id": "f-seq1",
+      "type": "folder",
+      "title": "Séquence 1 — Back to school",
+      "desc": "Tout le matériel de la première séquence.",
+      "classes": [
+        "6a"
+      ],
+      "tab": "cours",
+      "parent": null,
+      "date": "2026-09-05",
+      "pinned": false,
+      "icon": "uk/travel"
+    },
+    {
+      "id": "a-welcome",
+      "type": "article",
+      "title": "Bienvenue en cours d'anglais !",
+      "desc": "Le matériel, les règles de classe et comment utiliser ce site.",
+      "classes": [
+        "all"
+      ],
+      "tab": "vie",
+      "parent": null,
+      "date": "2026-09-01",
+      "pinned": true,
+      "body": "## Hello everyone! 🎉\n\nCe site regroupe **tout ce dont tu as besoin** pour le cours d'anglais :\n\n- les **cours** et leçons à revoir\n- les **exercices** et fiches\n- les **ressources** (vidéos, sites, jeux)\n- les infos sur les **évaluations**\n\n### Mon matériel\n\n1. Un cahier 24×32, 96 pages\n2. Des surligneurs\n3. Ta bonne humeur 😄\n\n> Astuce : ajoute ce site à l'écran d'accueil de ton téléphone !\n\n@embed https://www.youtube.com/embed/xvFZjo5PgG0",
+      "icon": "mm/hello"
+    },
+    {
+      "id": "l-wr",
+      "type": "link",
+      "title": "WordReference — dictionnaire",
+      "desc": "Le dictionnaire en ligne à utiliser pour chercher un mot.",
+      "url": "https://www.wordreference.com/enfr/",
+      "classes": [
+        "all"
+      ],
+      "tab": "ressources",
+      "parent": null,
+      "date": "2026-09-02",
+      "pinned": false,
+      "icon": "doc/dictionary"
+    },
+    {
+      "id": "e-seq1",
+      "type": "embed",
+      "title": "Vidéo — Classroom objects",
+      "desc": "Revois le vocabulaire de la classe.",
+      "url": "https://www.youtube.com/embed/xvFZjo5PgG0",
+      "ratio": "16/9",
+      "classes": [
+        "6a"
+      ],
+      "tab": "cours",
+      "parent": "f-seq1",
+      "date": "2026-09-06",
+      "pinned": false,
+      "icon": "doc/video"
+    },
+    {
+      "id": "a-lesson1",
+      "type": "article",
+      "title": "Leçon — Se présenter",
+      "desc": "Trace écrite à recopier et à apprendre.",
+      "classes": [
+        "6a"
+      ],
+      "tab": "cours",
+      "parent": "f-seq1",
+      "date": "2026-09-08",
+      "pinned": false,
+      "body": "## Introducing yourself\n\n- **Hello! My name is** Tom.\n- **I'm** eleven (years old).\n- **I live in** Perpignan.\n- **I like** football **but I don't like** spinach.\n\n### ✅ À retenir\n\n*I'm* = *I am* → c'est la forme **contractée**.",
+      "icon": "mm/teaching"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m-welcome",
+      "title": "Bienvenue sur le site d'anglais !",
+      "text": "Retrouve ici tes **cours**, tes **exercices** et les **infos importantes**. Pense à revenir avant chaque cours. 😉",
+      "level": "info",
+      "classes": [
+        "all"
+      ],
+      "date": "2026-11-27",
+      "pinned": true
+    },
+    {
+      "id": "m-6a",
+      "title": "Vocabulary test next Thursday",
+      "text": "Révise le vocabulaire de la classe : *pencil case, ruler, rubber, schoolbag…*\n\nLa vidéo est dans **Cours › Séquence 1**.",
+      "level": "rappel",
+      "classes": [
+        "6a"
+      ],
+      "date": "2026-11-26",
+      "until": "2026-12-31"
+    }
+  ],
+  "passwords": [
+    {
+      "id": "p-1",
+      "word": "It's raining cats and dogs!",
+      "fr": "Il pleut des cordes !",
+      "example": "Take your umbrella, it's raining cats and dogs!",
+      "week": "2026-11-23",
+      "classes": [
+        "all"
+      ],
+      "icon": "uk/phone-box"
+    },
+    {
+      "id": "p-0",
+      "word": "Break a leg!",
+      "fr": "Bonne chance ! (Merde !)",
+      "example": "You have a test today? Break a leg!",
+      "week": "2026-11-16",
+      "classes": [
+        "all"
+      ],
+      "icon": "uk/hollywood"
+    },
+    {
+      "id": "p-m",
+      "word": "Piece of cake!",
+      "fr": "Les doigts dans le nez ! / Facile !",
+      "week": "2026-11-09",
+      "classes": [
+        "all"
+      ],
+      "icon": "uk/big-ben"
+    },
+    {
+      "id": "p-2",
+      "word": "Over the moon",
+      "fr": "Aux anges",
+      "example": "I'm over the moon, we won the match!",
+      "week": "2026-11-30",
+      "classes": [
+        "all"
+      ],
+      "icon": "uk/travel"
+    }
+  ]
+}
